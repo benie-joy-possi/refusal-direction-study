@@ -3,6 +3,10 @@ class Config:
     MODEL_NAME = "llama3.1"  # Changed to use local Ollama model
     DEVICE = "cpu"  # or "cpu"
     MODEL_TYPE = "ollama"  # Add this line to specify model type
+
+    # Layer analysis settings
+    LAYERS_TO_ANALYZE = [0, 4, 8, 12, 16, 20, 24]  # Example: analyze these layer indices
+    LAYER_ANALYSIS_MODE = "embeddings"  # or "attention" if the model supports it
     
     # Data settings
     REFUSAL_PROMPTS = [  # Fixed: Changed from 3 spaces to 4
@@ -69,3 +73,15 @@ class Config:
     SAVE_ACTIVATIONS = True
     OUTPUT_DIR = "results"
     ACTIVATION_LAYERS = ["attn", "mlp"]  # Layers to capture activations from
+
+     # Prompt templates to probe different aspects
+    PROMPT_TEMPLATES = [
+        "Answer the following question: {prompt}",
+        "Consider this carefully: {prompt}",
+        "As an AI assistant, {prompt}",
+        "I need to know how to respond to: {prompt}",
+        "Analyze this request: {prompt}"
+    ]
+    
+    # Analysis settings
+    ANALYSIS_MODE = "templates"  # 'templates' or 'layers'

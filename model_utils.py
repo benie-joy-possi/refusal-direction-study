@@ -43,23 +43,22 @@ class ActivationCapture:
     
     # In model_utils.py, update the get_activations method:
 
-    def get_activations(self, prompt: str) -> Dict:
-        """Get activations for a single prompt."""
+    # In model_utils.py, modify the get_activations method
+    def get_activations(self, prompt: str, layer_idx: int = None) -> Dict:
+        """Get activations for a single prompt at specified layer"""
         if self.model_type == "ollama":
-            # For Ollama, we'll just get embeddings
             try:
+                # For Ollama, we can only get embeddings
+                # In a real implementation, you would modify this to get layer-specific activations
                 response = self.client.embeddings.create(
-                    model=self.model_name.split(':')[0],  # Use only the model name part
+                    model=self.model_name,
                     input=prompt
                 )
                 return {"embeddings": torch.tensor(response.data[0].embedding)}
             except Exception as e:
                 print(f"Error getting embeddings: {e}")
-                print(f"Model name used: {self.model_name.split(':')[0]}")
-                raise
-        # Rest of the method remains the same...
-        
-    # ... rest of the class remains the same ...
+                return None
+        # ... rest of the class remains the same ...
     def _get_activation(self, name):
         def hook(model, input, output):
             self.activations[name] = output.detach()

@@ -19,4 +19,4 @@ The model shows subtle but consistent differences in how it processes refusal vs
 - [ ] Add statistical significance testing
 - [ ] Analyze attention patterns
 - [ ] Test with different model layers
-- [ ] Expand prompt diversity
+- [ ] Expand prompt diversityTry different model layers (earlier layers might show more separation)

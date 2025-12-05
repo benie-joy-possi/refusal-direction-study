@@ -13,4 +13,4 @@ venv.bak/
 *.egg
 
 *.npy
-*.png
+*.pngresults/
