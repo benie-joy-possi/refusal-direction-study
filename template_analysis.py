@@ -44,7 +44,6 @@ class TemplateAnalyzer:
                 activations.append(act)
         return np.array(activations) if activations else None
     
-    # ... rest of the class remains the same ...
     
     def compare_templates(self, refusal_prompts: List[str], normal_prompts: List[str]) -> List[Dict[str, Any]]:
         """Compare how different templates affect the model's processing"""
