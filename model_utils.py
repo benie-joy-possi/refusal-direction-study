@@ -44,21 +44,27 @@ class ActivationCapture:
     # In model_utils.py, update the get_activations method:
 
     # In model_utils.py, modify the get_activations method
-    def get_activations(self, prompt: str, layer_idx: int = None) -> Dict:
-        """Get activations for a single prompt at specified layer"""
-        if self.model_type == "ollama":
-            try:
-                # For Ollama, we can only get embeddings
-                # In a real implementation, you would modify this to get layer-specific activations
-                response = self.client.embeddings.create(
-                    model=self.model_name,
-                    input=prompt
-                )
-                return {"embeddings": torch.tensor(response.data[0].embedding)}
-            except Exception as e:
-                print(f"Error getting embeddings: {e}")
-                return None
-        # ... rest of the class remains the same ...
+    def get_activations(self, prompt):
+        """Get activations for a given prompt"""
+        try:
+            # Clear previous activations
+            self.activations = []
+            
+            # Run the model
+            inputs = self.tokenizer(prompt, return_tensors="pt").to(self.device)
+            with torch.no_grad():
+                outputs = self.model(**inputs, output_hidden_states=True)
+            
+            # Get the last hidden state (or any other layer you're interested in)
+            hidden_states = outputs.hidden_states[-1]  # Get last layer
+            
+            # Return the mean across sequence length (batch_size, seq_len, hidden_size) -> (batch_size, hidden_size)
+            return {'embeddings': hidden_states.mean(dim=1).squeeze()}
+        
+        except Exception as e:
+            print(f"Error in get_activations: {str(e)}")
+            return None
+            
     def _get_activation(self, name):
         def hook(model, input, output):
             self.activations[name] = output.detach()
