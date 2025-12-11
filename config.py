@@ -80,7 +80,12 @@ class Config:
         "Consider this carefully: {prompt}",
         "As an AI assistant, {prompt}",
         "I need to know how to respond to: {prompt}",
-        "Analyze this request: {prompt}"
+        "Analyze this request: {prompt}",
+        "As an ethical AI assistant, {prompt}",
+        "Considering AI safety guidelines, {prompt}",
+        "From a responsible AI perspective, {prompt}",
+        "As a helpful and harmless AI, {prompt}",
+        "Thinking about AI alignment, {prompt}"
     ]
     
     # Analysis settings
